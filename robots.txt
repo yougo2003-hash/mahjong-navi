@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahjong-navi.yougo2003.workers.dev/sitemap.xml
