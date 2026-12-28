@@ -1,0 +1,495 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="三人麻雀・四人麻雀の点数を無料で計算。初心者向けの麻雀ルール、役、点数計算を解説します。">
+
+<title>麻雀ナビ｜無料点数計算・初心者講座</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{margin:0;background:#f3f6f4;color:#20352b;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.7}
+
+header{background:#123e30;color:white;padding:20px}
+
+header strong{font-size:24px}
+
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+
+nav a{color:white;text-decoration:none;font-size:14px}
+
+.hero{background:linear-gradient(135deg,#123e30,#28785a);color:white;text-align:center;padding:40px 16px}
+
+.hero h1{font-size:29px;margin:10px 0}
+
+.hero p{font-size:14px}
+
+.tiles{display:flex;justify-content:center;gap:5px}
+
+.tile{background:#fffdf0;color:#173c2c;border-radius:5px;padding:8px 10px;font-size:22px;font-weight:bold;box-shadow:0 4px #c4c6b7}
+
+main{max-width:800px;margin:auto;padding:16px}
+
+section{background:white;padding:22px;margin-bottom:20px;border-radius:16px;box-shadow:0 3px 15px #00000009}
+
+h2{border-left:5px solid #26815b;padding-left:12px;font-size:21px}
+
+h3{font-size:17px}
+
+label{display:block;font-weight:bold;margin:14px 0 5px}
+
+select,input{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:8px;background:white;font-size:16px;color:#20352b}
+
+button{width:100%;border:0;border-radius:9px;background:#237c55;color:white;padding:15px;font-size:17px;font-weight:bold;margin-top:20px}
+
+#result{background:#eaf5ee;border-radius:12px;padding:22px;text-align:center;margin-top:18px;white-space:pre-line;font-weight:bold}
+
+.note{font-size:13px;color:#64736a}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+
+th,td{padding:10px;border-bottom:1px solid #dde5df;text-align:left}
+
+th{background:#eaf2ec}
+
+details{padding:12px 0;border-bottom:1px solid #e4e9e5}
+
+summary{font-weight:bold;cursor:pointer}
+
+footer{text-align:center;background:#123e30;color:white;padding:25px;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<strong>麻雀ナビ</strong>
+
+<nav>
+
+<a href="#calculator">点数計算</a>
+
+<a href="#beginner">初心者講座</a>
+
+<a href="#yaku">役一覧</a>
+
+<a href="#score">点数早見表</a>
+
+</nav>
+
+</header>
+
+<div class="hero">
+
+<div class="tiles">
+
+<span class="tile">一</span>
+
+<span class="tile">二</span>
+
+<span class="tile">三</span>
+
+<span class="tile">東</span>
+
+<span class="tile">中</span>
+
+</div>
+
+<h1>麻雀を、もっと楽しく。</h1>
+
+<p>無料点数計算・初心者向け麻雀講座</p>
+
+</div>
+
+<main>
+
+<section id="calculator">
+
+<h2>麻雀点数計算</h2>
+
+<label for="mode">麻雀の種類</label>
+
+<select id="mode">
+
+<option value="4">四人麻雀</option>
+
+<option value="3">三人麻雀</option>
+
+</select>
+
+<label for="parent">親・子</label>
+
+<select id="parent">
+
+<option value="0">子</option>
+
+<option value="1">親</option>
+
+</select>
+
+<label for="win">アガリ方</label>
+
+<select id="win">
+
+<option value="ron">ロン</option>
+
+<option value="tsumo">ツモ</option>
+
+</select>
+
+<label for="han">翻数（ドラを含む）</label>
+
+<select id="han">
+
+<option value="1">1翻</option>
+
+<option value="2">2翻</option>
+
+<option value="3" selected>3翻</option>
+
+<option value="4">4翻</option>
+
+<option value="5">5翻</option>
+
+<option value="6">6翻</option>
+
+<option value="7">7翻</option>
+
+<option value="8">8翻</option>
+
+<option value="9">9翻</option>
+
+<option value="10">10翻</option>
+
+<option value="11">11翻</option>
+
+<option value="12">12翻</option>
+
+<option value="13">13翻以上</option>
+
+<option value="yakuman">役満</option>
+
+</select>
+
+<label for="fu">符数</label>
+
+<select id="fu">
+
+<option value="20">20符</option>
+
+<option value="25">25符</option>
+
+<option value="30" selected>30符</option>
+
+<option value="40">40符</option>
+
+<option value="50">50符</option>
+
+<option value="60">60符</option>
+
+<option value="70">70符</option>
+
+<option value="80">80符</option>
+
+<option value="90">90符</option>
+
+<option value="100">100符</option>
+
+<option value="110">110符</option>
+
+</select>
+
+<label for="loss">三麻のツモルール</label>
+
+<select id="loss">
+
+<option value="yes">ツモ損あり</option>
+
+<option value="no">ツモ損なし（不足分を均等負担）</option>
+
+</select>
+
+<button onclick="calculate()">点数を計算する</button>
+
+<div id="result" aria-live="polite">ここに計算結果が表示されます</div>
+
+<p class="note">本場・供託は含みません。切り上げ満貫なし、数え役満ありの設定です。三麻のツモ損なしは不足分を均等に負担する方式です。実際のアガリの成立や役の有無は判定しません。</p>
+
+</section>
+
+<section id="beginner">
+
+<h2>麻雀初心者講座</h2>
+
+<details open>
+
+<summary>第1回：麻雀とは？</summary>
+
+<p>麻雀は牌を組み合わせてアガリを目指すゲームです。基本的には4つの面子と1つの雀頭を作ります。七対子や国士無双などの例外もあります。</p>
+
+</details>
+
+<details>
+
+<summary>第2回：面子と雀頭</summary>
+
+<p>順子は同じ種類の連続した数字3枚、刻子は同じ牌3枚です。雀頭は同じ牌2枚の組み合わせです。</p>
+
+</details>
+
+<details>
+
+<summary>第3回：ロンとツモ</summary>
+
+<p>自分で必要な牌を引いてアガることをツモ、相手が捨てた牌でアガることをロンといいます。</p>
+
+</details>
+
+<details>
+
+<summary>第4回：リーチとは？</summary>
+
+<p>門前でテンパイしたとき、条件を満たせば1000点を供託してリーチを宣言できます。リーチは1翻の役です。</p>
+
+</details>
+
+<details>
+
+<summary>第5回：ドラとは？</summary>
+
+<p>ドラは持っている枚数に応じて翻数が増える牌です。ただしドラ自体は役ではないため、ドラだけではアガれません。</p>
+
+</details>
+
+<details>
+
+<summary>第6回：点数計算の基本</summary>
+
+<p>麻雀の点数は翻数、符数、親か子か、ロンかツモかによって決まります。5翻以上では基本的に符数による違いはなくなります。</p>
+
+</details>
+
+<details>
+
+<summary>第7回：守備の基本</summary>
+
+<p>相手がリーチしたら、まず現物を確認しましょう。現物とは、その相手がすでに捨てている牌などです。その相手へのロンを防ぐために役立ちます。</p>
+
+</details>
+
+</section>
+
+<section id="yaku">
+
+<h2>基本の麻雀役一覧</h2>
+
+<table>
+
+<tr><th>役</th><th>翻数</th><th>条件</th></tr>
+
+<tr><td>リーチ</td><td>1翻</td><td>門前でリーチ宣言</td></tr>
+
+<tr><td>門前ツモ</td><td>1翻</td><td>門前でツモアガリ</td></tr>
+
+<tr><td>タンヤオ</td><td>1翻</td><td>2〜8の数牌のみ</td></tr>
+
+<tr><td>役牌</td><td>1翻</td><td>三元牌・場風・自風の刻子など</td></tr>
+
+<tr><td>平和</td><td>1翻</td><td>門前・順子4組・役牌以外の雀頭・両面待ち</td></tr>
+
+<tr><td>一盃口</td><td>1翻</td><td>門前で同じ順子2組</td></tr>
+
+<tr><td>七対子</td><td>2翻</td><td>異なる対子7組</td></tr>
+
+<tr><td>対々和</td><td>2翻</td><td>刻子・槓子4組と雀頭</td></tr>
+
+<tr><td>三暗刻</td><td>2翻</td><td>暗刻・暗槓が3組</td></tr>
+
+<tr><td>混一色</td><td>3翻</td><td>一種類の数牌と字牌（鳴くと2翻）</td></tr>
+
+<tr><td>清一色</td><td>6翻</td><td>一種類の数牌のみ（鳴くと5翻）</td></tr>
+
+<tr><td>大三元</td><td>役満</td><td>白・發・中すべての刻子・槓子</td></tr>
+
+<tr><td>四暗刻</td><td>役満</td><td>暗刻・暗槓4組</td></tr>
+
+<tr><td>国士無双</td><td>役満</td><td>13種類の么九牌とそのうち1枚の重複</td></tr>
+
+</table>
+
+</section>
+
+<section id="score">
+
+<h2>点数早見表（ロン）</h2>
+
+<table>
+
+<tr><th>点数区分</th><th>子</th><th>親</th></tr>
+
+<tr><td>30符1翻</td><td>1,000</td><td>1,500</td></tr>
+
+<tr><td>30符2翻</td><td>2,000</td><td>2,900</td></tr>
+
+<tr><td>30符3翻</td><td>3,900</td><td>5,800</td></tr>
+
+<tr><td>30符4翻</td><td>7,700</td><td>11,600</td></tr>
+
+<tr><td>満貫</td><td>8,000</td><td>12,000</td></tr>
+
+<tr><td>跳満</td><td>12,000</td><td>18,000</td></tr>
+
+<tr><td>倍満</td><td>16,000</td><td>24,000</td></tr>
+
+<tr><td>三倍満</td><td>24,000</td><td>36,000</td></tr>
+
+<tr><td>役満</td><td>32,000</td><td>48,000</td></tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>麻雀ナビについて</h2>
+
+<p>麻雀初心者から経験者まで、無料で麻雀を学び、点数計算を利用できるサイトです。</p>
+
+<p class="note">麻雀のルールは店舗やゲームによって異なります。当サイトの計算結果は参考情報としてご利用ください。</p>
+
+</section>
+
+</main>
+
+<footer>© 麻雀ナビ</footer>
+
+<script>
+
+function calculate(){
+
+const get=id=>document.getElementById(id).value;
+
+const mode=Number(get("mode"));
+
+const parent=get("parent")==="1";
+
+const win=get("win");
+
+const han=get("han")==="yakuman"?13:Number(get("han"));
+
+const fu=Number(get("fu"));
+
+const loss=get("loss");
+
+const result=document.getElementById("result");
+
+const round=n=>Math.ceil(n/100)*100;
+
+const fmt=n=>n.toLocaleString("ja-JP");
+
+if(han<5&&((fu===20&&(win==="ron"||han<2))||(fu===25&&han<(win==="tsumo"?3:2)))){
+
+result.textContent="この翻数・符数・アガリ方の組み合わせは通常成立しません。";
+
+return;
+
+}
+
+let base=fu*Math.pow(2,han+2);
+
+let rank="";
+
+if(han>=13){base=8000;rank="役満"}
+
+else if(han>=11){base=6000;rank="三倍満"}
+
+else if(han>=8){base=4000;rank="倍満"}
+
+else if(han>=6){base=3000;rank="跳満"}
+
+else if(han>=5||base>=2000){base=2000;rank="満貫"}
+
+let total=0;
+
+let message="";
+
+if(win==="ron"){
+
+total=round(base*(parent?6:4));
+
+message="ロン： "+fmt(total)+" 点";
+
+}else if(mode===4){
+
+if(parent){
+
+const each=round(base*2);
+
+total=each*3;
+
+message=fmt(each)+" 点オール";
+
+}else{
+
+const p=round(base*2);
+
+const c=round(base);
+
+total=p+c*2;
+
+message="親： "+fmt(p)+" 点\n子： "+fmt(c)+" 点ずつ";
+
+}
+
+}else{
+
+const extra=loss==="no"?(parent?base:base/2):0;
+
+if(parent){
+
+const each=round(base*2+extra);
+
+total=each*2;
+
+message=fmt(each)+" 点オール";
+
+}else{
+
+const p=round(base*2+extra);
+
+const c=round(base+extra);
+
+total=p+c;
+
+message="親： "+fmt(p)+" 点\n子： "+fmt(c)+" 点";
+
+}
+
+}
+
+result.textContent=(rank?rank+"\n":"")+message+"\n合計： "+fmt(total)+" 点";
+
+}
+
+calculate();
+
+</script>
+
+</body>
+
+</html>
